@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoř archeí | BioBrejn</title>
+<style>
+:root{--g:#2F6B22;--p:#9B3D75;--ink:#1f2a24;--mut:#5d6a63;--bg:#FBF5F9;--line:#E4CDDE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:.4em 0}h1 span{color:var(--p)}h2{color:var(--g);font-size:1.25rem;margin-top:0}
+nav,.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+button.on{background:var(--g);border-color:var(--g);color:#fff}
+button:disabled{cursor:default}
+section{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+section.on{display:block}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}
+svg text{font:17px system-ui,sans-serif;fill:var(--mut)}
+input[type=range]{width:100%;accent-color:#E079B8}
+.q{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.q button{display:block;width:100%;text-align:left;border-radius:12px;margin:6px 0}
+.q button.ok{background:#e6f4e2;border-color:var(--g);color:var(--ink)}.q button.no{background:#fde9f6;border-color:var(--p)}
+.ex{display:none;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:6px}
+.fb{background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid var(--line);padding:5px 4px;text-align:center}
+.wrap{overflow-x:auto}small{color:var(--mut);display:block;margin-top:8px}
+@media(max-width:520px){svg text{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Laboratoř <span>archeí</span></h1>
+<p>Čtyři stanice, čtyři badatelské úlohy. Nejdřív experimentuj a čti data, teprve potom odpovídej.</p>
+<nav id="nav"></nav>
+
+<section data-t="1 Neznámé vzorky">
+<h2>1. Bakterie, archeon, nebo eukaryot?</h2>
+<p>Ve čtyřech zkumavkách jsou čtyři různé mikroorganizmy. Mikroskop ti doménu spolehlivě neprozradí. Vyber vzorek, proveď testy a urči doménu. <b>Snaž se vystačit s co nejmenším počtem testů.</b></p>
+<div class="fb">
+<p style="margin-top:0"><b>Seznam se: difterický toxin</b></p>
+<p>Je to jed bakterie <i>Corynebacterium diphtheriae</i>, původce <b>záškrtu</b>. Gen pro toxin si bakterie nese od bakteriofága, který se začlenil do jejího chromozomu. Bez něj toxin netvoří.</p>
+<p>Toxin má dvě části. Část <b>B</b> se naváže na receptor lidské buňky a pomůže dovnitř části <b>A</b>. Ta je enzymem: z NAD<sup>+</sup> přenese ADP-ribózu na <b>elongační faktor 2 (EF-2)</b>, bílkovinu, která při translaci posouvá ribozom po mRNA. Označený EF-2 nefunguje, proteosyntéza se zastaví a buňka hyne.</p>
+<p>Cílem je <b>diftamid</b>, zvláštním způsobem upravený histidin v EF-2. Bakterie používají příbuzný faktor EF-G, který diftamid nemá.</p>
+<p style="margin-bottom:0">Proti záškrtu se očkuje <b>toxoidem</b>, tedy toxinem zbaveným jedovatosti. V testu níže toxin přidáváme přímo k obsahu rozbitých buněk, takže receptor ani část B nehrají roli.</p>
+</div>
+<div class="row" id="smp"></div>
+<div class="row" id="tests"></div>
+<div class="fb" id="log">Zatím žádný test.</div>
+<p><b>Tento vzorek patří do domény:</b></p>
+<div class="row" id="dom"></div>
+<div class="fb" id="idfb">Nejdřív testuj.</div>
+<small>Modelové výsledky podle známých vlastností skupin. Difterický toxin se testuje v bezbuněčném extraktu: ADP-ribosyluje elongační faktor 2 (Kessel &amp; Klink 1980, Nature 287: 250).</small>
+<div class="quiz"></div>
+</section>
+
+<section data-t="2 Vodíkové okno">
+<h2>2. Kdy se vyplatí žít ve dvou?</h2>
+<div class="fb">
+<p style="margin-top:0"><b>Než začneš: co je ΔG?</b></p>
+<p>ΔG je <b>změna Gibbsovy energie</b>. Říká, kterým směrem může reakce samovolně běžet a kolik energie z ní lze nejvýše využít na práci, třeba na tvorbu ATP. Udává se v kilojoulech (kJ).</p>
+<p><b>ΔG &lt; 0</b>: reakce může běžet samovolně a uvolňuje využitelnou energii (exergonická).<br>
+<b>ΔG &gt; 0</b>: tímto směrem sama neběží, energii je nutné dodat (endergonická).<br>
+<b>ΔG = 0</b>: rovnováha, žádný čistý zisk.</p>
+<p>Představ si míček na svahu: z kopce se kutálí sám, do kopce ho musíš tlačit. Na rozdíl od kopce se ale „sklon“ chemické reakce mění podle toho, kolik je v prostředí výchozích látek a produktů. Když se produkty hromadí, reakci to brzdí. Když je někdo odebírá, reakci to pomáhá.</p>
+<p><b>ΔG°′</b> je hodnota za dohodnutých standardních podmínek (rozpuštěné látky 1 mol/l, plyny 1 bar, pH 7). <b>ΔG</b> je hodnota za skutečných podmínek:</p>
+<p style="text-align:center">ΔG = ΔG°′ + RT ln Q</p>
+<p>R je plynová konstanta, T teplota v kelvinech a Q poměr „produkty ku výchozím látkám“, kde každou látku umocníme na počet jejích molekul v rovnici. Proto má H<sub>2</sub> tak velký vliv: při 25 °C změní desetinásobné snížení p(H<sub>2</sub>) ΔG reakce ① asi o −17 kJ (3 molekuly H<sub>2</sub> vznikají) a reakce ② asi o +23 kJ (4 molekuly H<sub>2</sub> se spotřebují).</p>
+<p style="margin-bottom:0"><b>Pozor:</b> záporné ΔG neříká nic o rychlosti. O té rozhodují enzymy a aktivační energie.</p>
+</div>
+<p>Bakterie oxiduje propionát a uvolňuje H<sub>2</sub>. Metanogen H<sub>2</sub> spotřebovává:</p>
+<p>① propionát<sup>−</sup> + 3 H<sub>2</sub>O → acetát<sup>−</sup> + HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup> + 3 H<sub>2</sub> &nbsp; ΔG°′ = +76,1 kJ<br>
+② 4 H<sub>2</sub> + HCO<sub>3</sub><sup>−</sup> + H<sup>+</sup> → CH<sub>4</sub> + 3 H<sub>2</sub>O &nbsp; ΔG°′ = −135,6 kJ</p>
+<p><b>Tvůj úkol:</b> měň parciální tlak vodíku, tedy p(H<sub>2</sub>), a najdi rozmezí, ve kterém mohou získávat energii <b>oba partneři</b>.</p>
+<svg id="syn" viewBox="0 0 600 360"></svg>
+<input type="range" id="h2" min="-80" max="0" value="-20" aria-label="Parciální tlak vodíku">
+<div class="fb" id="sfb"></div>
+<small>Osa grafu je logaritmická: −4 znamená 10<sup>−4</sup> bar, tedy desetitisícinu baru.</small>
+<small>Výpočet: ΔG = ΔG°′ + RT ln Q při 25 °C. Mění se jen p(H<sub>2</sub>), ostatní reaktanty jsou ve standardním stavu (pH 7). Hodnoty ΔG°′: Thauer a kol. (1977); přehled Schink (1997). V přírodě se koncentrace liší, a proto se posouvají i hranice.</small>
+<div class="quiz"></div>
+</section>
+
+<section data-t="3 Světlo a ATP">
+<h2>3. Sestav si umělou buňku</h2>
+<p>Máš prázdný lipidový váček v roztoku s ADP a fosfátem. Přidávej součástky a zjisti, <b>co všechno je nutné</b>, aby vznikalo ATP. Měň vždy jen jednu věc a sleduj zápisník.</p>
+<div class="fb">
+<p style="margin-top:0"><b>Seznam se: protonofor</b></p>
+<p>Lipidová dvojvrstva je pro ionty H<sup>+</sup> velmi málo propustná. <b>Protonofor</b> (doslova „nosič protonů“) je malá molekula rozpustná v tucích, která v membráně funguje jako převozník: na jedné straně H<sup>+</sup> naváže, projde membránou, na druhé straně ho uvolní a vrátí se pro další.</p>
+<p>Sám nic nepumpuje a nespotřebovává ATP. H<sup>+</sup> přenáší tím směrem, kam je „tlačí“ rozdíl koncentrací a elektrického napětí.</p>
+<p>Příklady: laboratorní látka FCCP nebo 2,4-dinitrofenol. Ten se ve 30. letech 20. století prodával na hubnutí, ale způsoboval těžké otravy i úmrtí.</p>
+<p style="margin-bottom:0"><b>Než ho přidáš, tipni si:</b> co se stane s rozdílem koncentrací H<sup>+</sup> a co s tvorbou ATP? Pak to ověř pokusem.</p>
+</div>
+<div class="row" id="parts"></div>
+<svg id="ves" viewBox="0 0 600 300"></svg>
+<button id="run">Provést pokus</button>
+<div class="wrap" id="book"></div>
+<div class="fb" id="vfb">Zápisník je prázdný.</div>
+<small>Zjednodušený model pokusu: Racker &amp; Stoeckenius (1974), J. Biol. Chem. 249: 662. Bakteriorodopsin pochází z <i>Halobacterium salinarum</i>, ATP-syntáza z hovězích srdečních mitochondrií. Ve váčcích je bakteriorodopsin orientován obráceně než v buňce, takže pumpuje H<sup>+</sup> dovnitř.</small>
+<div class="quiz"></div>
+</section>
+
+<section data-t="4 Počátky replikace">
+<h2>4. Kolik má chromozom počátků replikace?</h2>
+<p>V rostoucí kultuře jsou úseky DNA u počátku replikace zastoupeny ve více kopiích než úseky, které se kopírují později. Sekvenováním zjistíme počet kopií podél chromozomu (<b>marker frequency analysis</b>). U každého vzorku urči počet výrazných počátků.</p>
+<div class="fb">
+<p style="margin-top:0"><b>Jak graf vzniká?</b></p>
+<p>Replikace začíná v počátku a od něj postupují dvě replikační vidlice na opačné strany. Co leží blízko počátku, zkopíruje se brzy, co leží daleko, až nakonec.</p>
+<ol style="padding-left:1.2em">
+<li><b>Kultura:</b> necháme růst miliony buněk. Nedělí se současně, takže každá je v jiné fázi replikace.</li>
+<li><b>DNA:</b> ze všech buněk ji izolujeme dohromady a nasekáme na krátké úseky.</li>
+<li><b>Sekvenování:</b> přečteme miliony úseků a každý přiřadíme na jeho místo v chromozomu.</li>
+<li><b>Počítání:</b> chromozom rozdělíme na stejně dlouhá okénka a spočítáme, kolik čtení do kterého spadlo.</li>
+<li><b>Kontrola:</b> totéž uděláme s nereplikující kulturou, kde je všeho stejně. Počty z rostoucí kultury vydělíme počty z kontroly. Tím odstraníme rozdíly způsobené samotnou metodou.</li>
+</ol>
+<p><b>Jedna tečka v grafu = jedno okénko chromozomu.</b> Vodorovně je jeho poloha, svisle relativní počet kopií (nejméně zastoupená místa mají hodnotu přibližně 1).</p>
+<p><b>Příklad:</b> máme 100 buněk, každou původně s jedním chromozomem. V 80 z nich už je zkopírované místo X, ale jen v 10 místo Y. Místo X tedy existuje ve 180 kopiích a místo Y ve 110. Poměr X : Y = 180 : 110 ≈ 1,6. Místo X se kopíruje dříve, a leží proto blíž počátku.</p>
+<p style="margin-bottom:0"><b>Čtení grafu:</b> vrchol ukazuje místo, kde replikace začíná, údolí místo, kam vidlice docházejí naposled.</p>
+</div>
+<div class="row" id="gs"></div>
+<svg id="mfa" viewBox="0 0 600 300"></svg>
+<p><b>Počet výrazných počátků:</b></p>
+<div class="row" id="no"></div>
+<div class="fb" id="gfb">Prohlédni si vrcholy. Chromozom je kruhový, levý a pravý okraj grafu na sebe navazují.</div>
+<small><b>Simulované profily</b>, nejde o naměřená data ani o skutečné polohy počátků. Předlohy: Myllykallio a kol. (2000), Science 288: 2212; Lundgren a kol. (2004), PNAS 101: 7046; Hawkins a kol. (2013), Nature 503: 544.</small>
+<div class="quiz"></div>
+</section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const el=(p,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e};
+const btn=(p,t,f)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;b.onclick=()=>f(b);p.appendChild(b);return b};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mark=(row,i)=>[...$(row).children].forEach((b,j)=>b.classList.toggle('on',i===j));
+const num=v=>v.toFixed(1).replace('.',',').replace('-','−');
+const secs=[...document.querySelectorAll('section')];
+const show=i=>{secs.forEach((s,j)=>s.classList.toggle('on',i===j));mark('#nav',i)};
+secs.forEach((s,i)=>btn($('#nav'),s.dataset.t,()=>show(i)));show(0);
+
+// 1 vzorky
+const T=[['Vazba v lipidech',['esterová','éterová']],['Lysozym',['stěnu štěpí','stěnu neštěpí / stěna chybí']],['Penicilin',['zastaví růst','neúčinkuje']],['Streptomycin',['zastaví růst','neúčinkuje']],['Difterický toxin',['EF-2 / EF-G nemodifikován','elongační faktor modifikován']]];
+const O=shuffle([
+ {n:'<i>Bacillus subtilis</i>',d:0,r:[0,0,0,0,0],x:'grampozitivní bakterie s peptidoglykanovou stěnou.'},
+ {n:'<i>Methanobrevibacter smithii</i>',d:1,r:[1,1,1,1,1],x:'metanogen z lidského střeva; stěna z pseudomureinu odolává lysozymu i penicilinu.'},
+ {n:'<i>Thermoplasma acidophilum</i>',d:1,r:[1,1,1,1,1],x:'archeon bez buněčné stěny i S-vrstvy.'},
+ {n:'<i>Saccharomyces cerevisiae</i>',d:2,r:[0,1,1,1,1],x:'kvasinka; stěnu tvoří hlavně glukany a mannoproteiny.'}]);
+const D=['Bacteria','Archaea','Eukarya'],done=O.map(()=>new Set()),solved=new Set();let cs=0;
+const drawLog=()=>{const s=[...done[cs]];$('#log').innerHTML=s.length?s.map(i=>'<b>'+T[i][0]+':</b> '+T[i][1][O[cs].r[i]]).join('<br>'):'Zatím žádný test.'};
+O.forEach((o,i)=>btn($('#smp'),'Vzorek '+'ABCD'[i],()=>pickS(i)));
+function pickS(i){cs=i;mark('#smp',i);drawLog();$('#idfb').textContent=solved.has(i)?'Tento vzorek už máš určený.':'Nejdřív testuj.'}
+T.forEach((t,i)=>btn($('#tests'),t[0],()=>{done[cs].add(i);drawLog()}));
+D.forEach((d,i)=>btn($('#dom'),d,()=>{const s=done[cs],o=O[cs];
+ // doména je jednoznačná jen tehdy, když provedené testy vylučují ostatní
+ const fit=new Set(O.filter(c=>[...s].every(k=>c.r[k]===o.r[k])).map(c=>c.d));
+ let m;if(!s.size)m='Bez testu by to byl jen tip.';
+ else if(!fit.has(i))m='To neodpovídá výsledkům. Zkus to znovu.';
+ else if(fit.size>1)m='Tvoje výsledky zatím nevylučují jinou doménu ('+[...fit].map(k=>D[k]).join(' nebo ')+'). Přidej test.';
+ else{solved.add(cs);const n=[...done].reduce((a,x)=>a+x.size,0);m='Správně. Šlo o '+o.n+': '+o.x+' Provedené testy u tohoto vzorku: '+s.size+'.'+(solved.size===4?' Všechny čtyři vzorky určeny, celkem testů: '+n+'.':'')}
+ $('#idfb').innerHTML=m}));
+pickS(0);
+
+// 2 syntrofie
+{const s=$('#syn'),k=2.4790*Math.LN10,A=x=>76.1+3*k*x,B=x=>-135.6-4*k*x;
+ const X=v=>70+(v+8)/8*510,Y=v=>20+(100-v)/250*280;
+ const lo=-135.6/(4*k),hi=-76.1/(3*k);
+ const band=el(s,'rect',{x:X(lo),y:20,width:X(hi)-X(lo),height:280,fill:'#e6f4e2',display:'none'});
+ for(let v=-150;v<=100;v+=50){el(s,'line',{x1:70,x2:580,y1:Y(v),y2:Y(v),stroke:v?'#eee':'#555'});el(s,'text',{x:62,y:Y(v)+5,'text-anchor':'end'},String(v).replace('-','−'))}
+ for(let v=-8;v<=0;v+=2)el(s,'text',{x:X(v),y:320,'text-anchor':'middle'},String(v).replace('-','−'));
+ el(s,'text',{x:325,y:348,'text-anchor':'middle'},'log₁₀ p(H₂) [bar]');
+ el(s,'text',{x:16,y:160,transform:'rotate(-90 16 160)','text-anchor':'middle'},'ΔG (kJ na reakci)');
+ [[A,'#9B3D75','① oxidace propionátu',40],[B,'#2F6B22','② metanogeneze',60]].forEach(([f,c,n,y])=>{el(s,'line',{x1:X(-8),y1:Y(f(-8)),x2:X(0),y2:Y(f(0)),stroke:c,'stroke-width':3});el(s,'text',{x:225,y:y-10,style:'fill:'+c},n)});
+ const cur=el(s,'line',{y1:20,y2:300,stroke:'#555','stroke-dasharray':'5 4'});let hits=0;
+ const up=()=>{const x=$('#h2').value/10,a=A(x),b=B(x);cur.setAttribute('x1',X(x));cur.setAttribute('x2',X(x));
+  const ok=a<0&&b<0;if(ok)hits++;if(hits>2)band.removeAttribute('display');
+  $('#sfb').innerHTML='p(H<sub>2</sub>) = 10<sup>'+num(x)+'</sup> bar<br>① ΔG = <b>'+num(a)+'</b> kJ &nbsp; ② ΔG = <b>'+num(b)+'</b> kJ<br>'+(ok?'<b>Oba partneři mohou získávat energii.</b>':a>=0?'Vodíku je moc: oxidace propionátu neběží.':'Vodíku je málo: metanogeneze neběží.')};
+ $('#h2').oninput=up;up()}
+
+// 3 vezikul
+const P=['Světlo','Bakteriorodopsin','ATP-syntáza','Protonofor (rozpřahovač)'],on=[false,false,false,false],tried=new Set();
+function ves(res){const s=$('#ves');s.innerHTML='';
+ el(s,'rect',{x:0,y:0,width:600,height:300,rx:16,fill:on[0]?'#FFF6C9':'#E9ECEE'});
+ el(s,'circle',{cx:300,cy:150,r:100,fill:res&&res.g?'#F6D3EA':'#fff',stroke:'#C9A227','stroke-width':12});
+ if(on[1]){el(s,'rect',{x:182,y:125,width:38,height:50,rx:12,fill:'#9B3D75'});el(s,'text',{x:10,y:155},'bakteriorodopsin')}
+ if(on[2]){el(s,'rect',{x:385,y:138,width:30,height:24,rx:8,fill:'#2F6B22'});el(s,'circle',{cx:435,cy:150,r:22,fill:'#449133'});el(s,'text',{x:465,y:155},'ATP-syntáza')}
+ if(on[3]){el(s,'rect',{x:285,y:238,width:30,height:30,rx:10,fill:'#777'});el(s,'text',{x:400,y:258},'protonofor')}
+ el(s,'text',{x:300,y:30,'text-anchor':'middle'},res?(res.g?'uvnitř více H⁺':'H⁺ bez gradientu'):'čeká na pokus');
+ el(s,'text',{x:300,y:288,'text-anchor':'middle'},res&&res.a?'ATP vzniká venku':'')}
+P.forEach((p,i)=>btn($('#parts'),p,b=>{on[i]=!on[i];b.classList.toggle('on',on[i]);ves()}));
+$('#run').onclick=()=>{const g=on[0]&&on[1]&&!on[3],a=g&&on[2];ves({g,a});
+ const key=on.map(Number).join('');if(!tried.has(key)){tried.add(key);
+  if(!$('#book table'))$('#book').innerHTML='<table><tr><th>světlo</th><th>bR</th><th>syntáza</th><th>protonofor</th><th>gradient H⁺</th><th>ATP</th></tr></table>';
+  $('#book table').insertAdjacentHTML('beforeend','<tr>'+on.concat([g,a]).map(v=>'<td>'+(v?'✔':'–')+'</td>').join('')+'</tr>')}
+ // důkaz nutnosti: úspěšný pokus a čtyři kontroly lišící se v jediné věci
+ const need=['1110','0110','1010','1100','1111'].filter(k=>tried.has(k)).length;
+ $('#vfb').textContent=need===5?'Hotovo: máš úspěšný pokus i všechny čtyři kontroly. Teprve teď je doloženo, co je nutné.':'Různých pokusů: '+tried.size+'. Z pěti rozhodujících (úspěch a čtyři kontroly, každá s jedinou změnou) máš '+need+'.'};
+ves();
+
+// 4 MFA
+const G=shuffle([
+ {o:[.5],x:'Jeden vrchol. Takový profil má například <i>Pyrococcus abyssi</i>, podobně jako většina bakterií.'},
+ {o:[.17,.48,.81],x:'Tři vrcholy. Takový profil má druh <i>Sulfolobus acidocaldarius</i>.'},
+ {o:[],x:'Žádný výrazný vrchol. Tak vypadá kmen <i>Haloferax volcanii</i>, kterému byly odstraněny počátky replikace: replikace začíná na mnoha místech díky homologní rekombinaci.'}]);
+let cg=0;
+function mfa(){const s=$('#mfa'),o=G[cg].o;s.innerHTML='';
+ el(s,'path',{d:'M55 20V250H580',stroke:'#9aa',fill:'none'});
+ for(let i=0;i<240;i++){const x=i/240;let v=1.05;
+  if(o.length){const d=Math.min(...o.map(p=>Math.min(Math.abs(x-p),1-Math.abs(x-p))));v=1.85-d*(o.length>1?5:1.7)}
+  v+=.045*Math.sin(i*12.9898+cg*7)+.03*Math.sin(i*4.1414);
+  el(s,'circle',{cx:55+x*525,cy:250-(v-.8)/1.2*230,r:2.4,fill:'#449133'})}
+ for(const v of [1,1.5,2])el(s,'text',{x:48,y:255-(v-.8)/1.2*230,'text-anchor':'end'},String(v).replace('.',','));
+ el(s,'text',{x:317,y:285,'text-anchor':'middle'},'poloha na chromozomu');
+ el(s,'text',{x:14,y:135,transform:'rotate(-90 14 135)','text-anchor':'middle'},'relativní počet kopií')}
+G.forEach((g,i)=>btn($('#gs'),'Kmen '+(i+1),()=>pickG(i)));
+function pickG(i){cg=i;mark('#gs',i);mark('#no',-1);mfa();$('#gfb').textContent='Prohlédni si vrcholy. Chromozom je kruhový, levý a pravý okraj grafu na sebe navazují.'}
+['žádný','1','2','3'].forEach((t,i)=>btn($('#no'),t,()=>{mark('#no',i);$('#gfb').innerHTML=i===G[cg].o.length?'Správně. '+G[cg].x:'Ne. Počítej jen výrazné vrcholy, ne drobný šum.'}));
+pickG(0);
+
+// otázky: první možnost je správná, pořadí se míchá
+const Q=[[
+['Proč samotný test s penicilinem nestačí k rozlišení domén?',['Neúčinkuje na archea, na kvasinky ani na řadu bakterií','Penicilin ničí ribozomy všech buněk','Archea ho rozkládají éterovými lipidy'],'Penicilin brzdí tvorbu peptidoglykanu. Necitlivost proto říká málo: bakterie může být rezistentní nebo nemít stěnu (<i>Mycoplasma</i>).'],
+['Difterický toxin zasáhl extrakt z archeí i z kvasinek, ne z bakterií. Co to naznačuje?',['Translační faktor archeí je bližší eukaryotnímu než bakteriálnímu','Archea jsou přirození hostitelé záškrtu','Kvasinky jsou archea'],'Toxin modifikuje diftamid, upravený histidin v EF-2 archeí a eukaryot. Bakteriální EF-G ho nemá. Neporušené buňky archeí tím ale automaticky citlivé nejsou: toxin se musí dostat dovnitř.']],
+[
+['Proč bakterie oxidující propionát bez partnera v tomto prostředí neporoste?',['Vlastní H₂ se hromadí a reakce se stane endergonickou','Metanogen jí dodává ATP','Bez metanogenu nemá propionát kam vstoupit'],'Partner udržuje p(H₂) velmi nízký. Tomu se říká mezidruhový přenos vodíku, základ syntrofie.'],
+['<i>Promethearchaeum syntrophicum</i> rozkládá aminokyseliny a uvolňuje H₂. Kterou roli z grafu tedy hraje?',['Producenta vodíku, jako bakterie v reakci ①','Spotřebitele vodíku, jako metanogen','Žádnou, protože neroste v syntrofii'],'Imachi a kol. (2020). To je v souladu se syntrofickou teorií vzniku eukaryot, kde archeon vodík předává bakteriálnímu partnerovi. Samotný graf popisuje propionát, ne metabolizmus tohoto archeonu.'],
+['Jak moc tomu věříš? Co náš výpočet zanedbává?',['Skutečné koncentrace ostatních látek, teplotu i energii potřebnou na tvorbu ATP','Že ΔG závisí na koncentraci','Že metanogeneze spotřebovává H₂'],'Organizmus potřebuje víc než jen ΔG < 0. Část energie musí uložit do iontového gradientu, takže skutečné okno je užší nebo posunuté.']],
+[
+['Proč ve váčku s protonoforem ATP nevzniká, i když bakteriorodopsin pracuje?',['H⁺ se vracejí membránou mimo ATP-syntázu a gradient zaniká','Protonofor rozloží retinal','Protonofor zastaví světlo'],'Energie gradientu se mění v teplo. Syntéza ATP je s transportem H⁺ rozpřažena.'],
+['Co pokus s bakteriorodopsinem a savčí ATP-syntázou nejsilněji podpořil?',['Chemiosmotickou teorii: zdroj gradientu a syntázu spojuje jen tok iontů','Že mitochondrie vznikly z halofilních archeí','Že bakteriorodopsin sám syntetizuje ATP'],'Mezi oběma proteiny z tak odlišných organizmů není potřeba žádný chemický meziprodukt. Mitchell dostal Nobelovu cenu za chemii roku 1978.'],
+['Je fototrofie halobakterií fotosyntézou s fixací CO₂?',['Ne, světlo dodává energii, ale uhlík buňka bere z organických látek','Ano, bakteriorodopsin je druh chlorofylu','Ano, uvolňuje při ní kyslík'],'Jde o fotoheterotrofii. Neprobíhá přenos elektronů v reakčním centru a nevzniká O₂.']],
+[
+['Kmen bez počátků přežívá. Který protein se pro něj stal nepostradatelným?',['RadA, rekombináza','FtsZ, protein dělicího prstence','Bakteriorodopsin'],'Hawkins a kol. (2013): replikace se zahajuje rekombinací, proto bez RadA kmen nemůže žít. Pomáhá mu mnoho kopií chromozomu.'],
+['Lze z toho vyvodit, že počátky replikace jsou u všech archeí zbytečné?',['Ne, například <i>Haloferax mediterranei</i> po jejich odstranění aktivuje jiný, spící počátek, který potřebuje','Ano, archea replikují DNA bez enzymů','Ano, platí to i pro všechna eukaryota'],'Výsledek z jednoho druhu se nesmí přenášet na celou doménu. I blízce příbuzné druhy se liší (Yang a kol. 2015).'],
+['Proč je u kultury, která neroste, profil plochý bez ohledu na počet počátků?',['Neprobíhá replikace, takže všechny úseky mají stejný počet kopií','Počátky se v klidové fázi vystřihnou','DNA se v klidové fázi nedá sekvenovat'],'Proto se plochý profil musí vždy porovnat s růstem kultury. Samotná plochá křivka nic nedokazuje.']]];
+secs.forEach((s,i)=>Q[i].forEach(([q,o,x])=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q+'</b>';s.querySelector('.quiz').appendChild(d);
+ const ex=document.createElement('div');ex.className='ex';ex.innerHTML=x.replace(/ΔG < 0/g,'ΔG &lt; 0');
+ shuffle(o.map((t,k)=>({t,c:k===0}))).forEach(a=>{const b=btn(d,a.t,()=>{d.querySelectorAll('button').forEach(y=>{y.disabled=true;if(y.dataset.correct==='true')y.classList.add('ok')});if(!a.c)b.classList.add('no');ex.style.display='block'});b.dataset.correct=a.c});
+ d.appendChild(ex)}));
+
+// nezlomitelné mezery po jednopísmenných předložkách a spojkách
+const w=document.createTreeWalker($('main'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(?<=^|[\s(])([ksvzouaiKSVZOUAI]) /g,'$1 ');
+})();
+</script>
+</body>
+</html>
